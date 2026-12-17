@@ -41,7 +41,9 @@ class KafkaConformanceTest {
 
   @Container
   static final KafkaContainer KAFKA =
-      new KafkaContainer(DockerImageName.parse("confluentinc/cp-kafka:7.6.1"));
+      new KafkaContainer(
+          DockerImageName.parse("confluentinc/cp-kafka:7.6.1")
+              .asCompatibleSubstituteFor("apache/kafka"));
 
   @Test
   void publishesAnEventToLedgerEvents() {
