@@ -154,7 +154,8 @@ public final class Check {
 
   static void formatGate() throws GateFailure, IOException, InterruptedException {
     try {
-      run(mvn("spotless:check"));  // no --quiet: a failure must print its finding for the fixer (L141)
+      run(mvn("spotless:check")); // no --quiet: a failure must print its finding for the fixer
+      // (L141)
     } catch (GateFailure e) {
       throw new GateFailure(e.getMessage() + ": run `mvn spotless:apply`");
     }

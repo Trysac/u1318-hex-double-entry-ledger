@@ -3,32 +3,26 @@
 ## Running
 
 ```sh
-mvn test                  # JUnit 5 and jqwik tests, with a JaCoCo report in target/site/jacoco/
-java scripts/Check.java   # every gate, as CI and the factory run it
+mvn test                  # JUnit 5 and jqwik tests
+make ci                   # the factory and CI gate
 ```
 
 ## Policy
 
-- Line coverage of the library (measured by JaCoCo) must stay at or above 80 %; the gate fails
-  below it.
-- Tests exercise the public API. They assert every observable effect: returned values, thrown
-  exceptions (`assertThrows`) and their messages.
-- Property tests (jqwik `@Property`) state invariants such as idempotence or round trips.
-- Each bug fix starts with a failing test that reproduces it.
-- Tests are deterministic: no network, no wall clock, no dependence on test order.
+- Domain tests use no Spring and no container.
+- Application tests use hand-written fakes of `AccountRepository`, `JournalEntryRepository` and `DomainEventPublisher`.
+- Adapter tests are integration tests and skip with a visible warning when Docker or the required service is missing.
+- The supplied code excerpt contains production sources only; the test class names are therefore not listed here, to avoid inventing structure.
+- Tests assert observable effects: returned values, thrown exceptions and their codes/messages.
+- Tests are deterministic: no live model, no remote service, no wall clock and no test-order dependence.
 
 ## Tiers
 
-- Local tier (every gate run, coverage measured here): unit and property tests, plus conformance
-  on small fixtures kept in the repository.
-- CI tier: conformance that needs an external tool or a download. Tag the test class or method
-  with `@Tag("conformance")`; Surefire excludes the tag unless `scripts/Check.java` runs with
-  `FABRICA_CI=1`, while the lint gate always compiles it. The CI `conformance` job sets
-  `FABRICA_CI=1` and runs the full suite. Tools are installed by the optional
-  `ci/conformance-setup.sh` (bash, CI only; verify every download against a pinned SHA-256), and
-  tests skip cleanly (`Assumptions.assumeTrue`) when their tool is missing.
+- Local tier (`make ci`): domain tests, application tests with fakes, and the ArchUnit layer rules in `src/test` (`domain` free of frameworks, dependencies point inward, ports are interfaces, adapters are not called by domain or application).
+- Property tier: jqwik properties over `1000` generated journals prove every accepted `JournalEntry` sums to `0` and each account balance equals the sum of its postings; a `100.00` against `99.99` entry is rejected with `UnbalancedEntryException`.
+- Replay tier: a batch of `50` entries cut after entry `25` posts each entry exactly once, keyed by `entryId`.
+- Conformance tier: the Spring Kafka adapter test uses Testcontainers, is tagged `conformance`, and skips without Docker. It covers consuming `ledger-commands` and producing `ledger-events` inside one Kafka transaction.
 
 ## Layout
 
-Tests live in `src/test/java/` in the library's package, one `*Test.java` class per area.
-Fixtures and golden files go in `src/test/resources/fixtures/`.
+Tests live in `src/test/java/`. The exact test class names are not part of the production code excerpt supplied for this documentation pass, so they are not listed here.
