@@ -97,7 +97,9 @@ public final class AddDependency {
     System.out.println("added " + group + ":" + artifact + ":" + version);
   }
 
-  /** Reads the maven-metadata.xml of an artifact; a test passes a fixed one instead of the network. */
+  /**
+   * Reads the maven-metadata.xml of an artifact; a test passes a fixed one instead of the network.
+   */
   interface Metadata {
     String get() throws Refused, IOException, InterruptedException;
   }

@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- feat: add the hex-double-entry-ledger domain, application use cases, in-memory and Spring Kafka adapters with layer tests
 - Initial project structure from the factory utility template.
