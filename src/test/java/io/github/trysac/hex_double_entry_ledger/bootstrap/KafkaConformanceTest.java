@@ -61,7 +61,13 @@ class KafkaConformanceTest {
             Money.of("100.00", "EUR"),
             Instant.parse("2024-01-01T00:00:00Z"));
 
-    publisher.publish(List.of(event));
+    // The template is transactional, as in production where the listener's transaction wraps the
+    // publish; run the publish inside a local Kafka transaction so it commits like it would there.
+    template.executeInTransaction(
+        operations -> {
+          publisher.publish(List.of(event));
+          return null;
+        });
 
     Properties properties = new Properties();
     properties.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, KAFKA.getBootstrapServers());
