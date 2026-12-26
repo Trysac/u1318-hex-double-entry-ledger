@@ -15,8 +15,7 @@ caller code --> package io.github.trysac.hex_double_entry_ledger (src/main/java)
 
 - **Public API**: every `public` class and member of the package. Package-private classes may
   change without a major version.
-- **Errors**: invalid input throws an `IllegalArgumentException` subclass of the library (such as
-  `BlankInputException`) documented with `@throws`; null arguments throw `NullPointerException`.
+- **Errors**: invalid input throws an unchecked exception documented with `@throws`; null arguments throw `NullPointerException`.
   The library never prints or exits.
 - **Side effects**: none. If a feature needs I/O, accept an `InputStream`, a `Reader` or a small
   interface instead of opening resources, and record the choice in an ADR.

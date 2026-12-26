@@ -69,7 +69,7 @@
     <dependency>
       <groupId>org.springframework.kafka</groupId>
       <artifactId>spring-kafka</artifactId>
-      <version>3.3.16</version>
+      <version>4.1.4</version>
     </dependency>
     <dependency>
       <groupId>com.tngtech.archunit</groupId>
@@ -90,10 +90,10 @@
       <scope>test</scope>
     </dependency>
     <dependency>
-      <!-- Patched kafka-clients (spring-kafka 3.3 manages 3.8.1, which has known vulnerabilities); org.lz4:lz4-java is replaced by the patched at.yawk.lz4 fork. -->
+      <!-- Patched kafka-clients; org.lz4:lz4-java is replaced by the patched at.yawk.lz4 fork. -->
       <groupId>org.apache.kafka</groupId>
       <artifactId>kafka-clients</artifactId>
-      <version>3.9.2</version>
+      <version>4.2.2</version>
       <scope>compile</scope>
       <exclusions>
         <exclusion>

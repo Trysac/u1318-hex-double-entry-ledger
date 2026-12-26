@@ -11,7 +11,7 @@ A ledger that applies half an entry or applies an entry twice no longer balances
 
 ## Install
 
-Maven coordinates `io.github.trysac:hex-double-entry-ledger`. Until it is published to Maven Central, build it from a release tag with `mvn install`, then declare:
+Maven coordinates `io.github.trysac:hex-double-entry-ledger`. Until it is published to Maven Central, build it from a checkout with `mvn install`, then declare:
 
 ```xml
 <dependency>
@@ -46,7 +46,7 @@ System.out.println(new GetBalance(store).handle(AccountId.of("cash")).amount());
 - Adapters: `InMemoryLedgerStore` (`DEFAULT_MAX_ENTRIES = 10_000`, evicts the oldest inserted key when full), `CommandCodec`, `EventCodec`, `Json` (`MAX_LENGTH = 65_536`, `MAX_DEPTH = 8`, duplicate keys rejected), `KafkaDomainEventPublisher` (`MAX_TOPIC_LENGTH = 249`), `LedgerCommandListener`, `LedgerTopics` (`ledger-commands`, `ledger-events`).
 - Bootstrap: `LedgerKafkaConfiguration` with `ledger.bootstrap-servers` (default `localhost:9092`), `ledger.consumer-group` (default `ledger`) and `ledger.transaction-id-prefix` (default `ledger-tx-`); producer `acks=all` and idempotence, consumer `auto.offset.reset=earliest`, auto-commit off and `read_committed`.
 
-Errors: `LedgerException` is the base for coded failures such as `InvalidLedgerInputException`, `UnbalancedEntryException` and `CurrencyMismatchException` (`LEDGER_CURRENCY_MISMATCH`). `BlankInputException` is an `IllegalArgumentException` with message `input is blank`. Null arguments throw `NullPointerException` where the code uses `Objects.requireNonNull`.
+Errors: `LedgerException` is the base for coded failures such as `InvalidLedgerInputException`, `UnbalancedEntryException` and `CurrencyMismatchException` (`LEDGER_CURRENCY_MISMATCH`). Null arguments throw `NullPointerException` where the code uses `Objects.requireNonNull`.
 
 Limits and options: commands carry between `JournalEntry.MIN_POSTINGS` and `JournalEntry.MAX_POSTINGS` lines; batches are capped at `PostEntry.MAX_BATCH_SIZE`; JSON documents are capped at `Json.MAX_LENGTH` characters and `Json.MAX_DEPTH` nested containers; the in-memory store capacity is set with `new InMemoryLedgerStore(int maxEntries)`. Money is single-currency per entry and account; mixing currencies throws `CurrencyMismatchException`. Multi-currency conversion is not implemented.
 
